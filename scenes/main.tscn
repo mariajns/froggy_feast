@@ -6,6 +6,8 @@
 [ext_resource type="Shader" uid="uid://cwe1dh6cq87e5" path="res://shaders/water.gdshader" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://d0dei1e8lpsyo" path="res://scripts/water.gd" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://deijtt3dri0fs" path="res://scripts/floater.gd" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://bbn5mqbj3tfrc" path="res://scripts/DragonflyGen.gd" id="7_tipki"]
+[ext_resource type="PackedScene" uid="uid://dblqx140gelti" path="res://scenes/dragonfly.tscn" id="8_85g3d"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sugp2"]
 size = Vector2(42, 27)
@@ -125,6 +127,30 @@ glow_hdr_threshold = 0.9
 fog_light_color = Color(0.76862746, 0.9019608, 1, 1)
 fog_density = 0.0
 
+[sub_resource type="Curve3D" id="Curve3D_tefeu"]
+closed = true
+_data = {
+"points": PackedVector3Array(-3.46797, 1.4074907, -5.2197247, 3.46797, -1.4074907, 5.2197247, -8.691061, 8.102963, 13.578375, -5.82003, 0.70193386, -2.667925, 5.82003, -0.70193386, 2.667925, 5.123083, 4.6560907, 13.567438, -5.7746344, -0.47426224, 0.16106224, 5.7746344, 0.47426224, -0.16106224, 14.474214, 9.816067, 21.04723, -5.491955, 6.3601456, 2.7401924, 5.491955, -6.3601456, -2.7401924, 35.56547, 7.12788, 11.24831, -3.4022827, 6.3845997, 1.2623286, 3.4022827, -6.3845997, -1.2623286, 40.54515, 10.797342, -6.0676136, -2.8442535, 3.6292343, 1.6049881, 2.8442535, -3.6292343, -1.6049881, 49.458275, 6.4538383, 0.9889679, 6.721981, 2.7057266, 9.993839, -6.721981, -2.7057266, -9.993839, 42.655212, 8.057632, -28.092587, 3.326065, 6.7092533, 1.1095161, -3.326065, -6.7092533, -1.1095161, 21.897766, 4.8399677, -23.909847, 4.5828724, 2.1809225, -2.466978, -4.5828724, -2.1809225, 2.466978, -1.8261261, 6.266897, -23.07302, 0.9474325, 2.5600748, -4.227806, -0.9474325, -2.5600748, 4.227806, -11.854378, 7.0935497, -11.352325),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 10
+
+[sub_resource type="Curve3D" id="Curve3D_o6xl0"]
+closed = true
+_data = {
+"points": PackedVector3Array(2.9648361, -2.1066341, -2.3052597, -2.9648361, 2.1066341, 2.3052597, 40.577934, 6.934093, 45.612106, 3.2140045, -5.5734406, 1.5321198, -3.2140045, 5.5734406, -1.5321198, 34.189682, 12.476845, 45.901245, -5.3018723, -4.220644, 2.6150742, 5.3018723, 4.220644, -2.6150742, 15.410818, 17.123798, 34.405594, 1.9611931, -4.1440754, 3.8566475, -1.9611931, 4.1440754, -3.8566475, 33.45912, 18.015747, 29.884407, 0, 0, 0, 0, 0, 0, 47.05783, 12.832568, 21.545048, 0, 0, 0, 0, 0, 0, 44.975784, 13.931133, 11.613097, 3.80612, -2.9786682, 1.9094763, -3.80612, 2.9786682, -1.9094763, 33.8307, 12.220028, 4.1180124, 2.4889774, -0.19180012, 1.7992516, -2.4889774, 0.19180012, -1.7992516, 28.078989, 9.474771, 15.186422, -1.429409, 3.393093, 2.4886093, 1.429409, -3.393093, -2.4886093, 15.445093, 7.94882, 9.350721, -6.5251427, 4.5032406, 1.0217361, 6.5251427, -4.5032406, -1.0217361, 23.082687, 2.6380239, -7.2111187, -3.9069633, 3.762846, -12.384825, 3.9069633, -3.762846, 12.384825, 47.39832, 3.953061, 6.8388443, -0.28462982, 3.9348774, -1.4876003, 0.28462982, -3.9348774, 1.4876003, 60.854736, 12.114244, 23.226112, 4.5598145, 2.0118876, -4.7849007, -4.5598145, -2.0118876, 4.7849007, 51.067978, 5.960349, 41.086285),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0.66532737, 0, 0, 0, 0, 0, 0)
+}
+point_count = 13
+
+[sub_resource type="Curve3D" id="Curve3D_tipki"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 8.54921, 9.167627, 3.5866675, 0, 0, 0, 0, 0, 0, 36.874256, 11.158971, 5.5739403, 0, 0, 0, 0, 0, 0, 38.089764, 9.734532, -7.7777205),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
 [node name="Main" type="Node3D" unique_id=1656993825]
 script = ExtResource("1_main")
 
@@ -138,7 +164,7 @@ camera_positions = [NodePath("../CameraPositions/MainView"), NodePath("../Camera
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1267418357]
 
 [node name="MainView" type="Marker3D" parent="CameraPositions" unique_id=1292256983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.668544, 0.700644, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.670166, 1.6195505, 0)
 
 [node name="LeftSideView" type="Marker3D" parent="CameraPositions" unique_id=1745638024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5369067, 0.72154045, -3.4379005)
@@ -233,3 +259,18 @@ text = "Froggy Feast - starter scene (no gameplay yet)"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2081026611]
 environment = SubResource("Environment_btfyo")
+
+[node name="Path3D_nr1" type="Path3D" parent="." unique_id=921165707]
+curve = SubResource("Curve3D_tefeu")
+
+[node name="Path3D_nr2" type="Path3D" parent="." unique_id=1916602436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5912399, 2.2542534, -0.36852455)
+curve = SubResource("Curve3D_o6xl0")
+
+[node name="Path3D_nr3" type="Path3D" parent="." unique_id=249378692]
+curve = SubResource("Curve3D_tipki")
+
+[node name="DragonflyGenerator" type="Node3D" parent="." unique_id=882136148 node_paths=PackedStringArray("available_paths")]
+script = ExtResource("7_tipki")
+dragonfly_scene = ExtResource("8_85g3d")
+available_paths = [NodePath("../Path3D_nr1"), NodePath("../Path3D_nr2")]

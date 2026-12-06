@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dblqx140gelti"]
+
+[ext_resource type="PackedScene" uid="uid://dbd2fo6swwd04" path="res://assets/models/dragonfly.glb" id="1_br0up"]
+[ext_resource type="Script" uid="uid://bv7c5iss6imfi" path="res://scripts/dragonFly.gd" id="2_gvtvj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_br0up"]
+albedo_color = Color(0.1, 0.45, 0.35, 1)
+metallic = 0.7
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gvtvj"]
+albedo_color = Color(0.4, 0.05, 0.1, 1)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7e3t"]
+albedo_color = Color(0.315, 0.233, 0.22, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grhx5"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.85, 0.95, 1, 0.35)
+
+[node name="dragonfly" unique_id=1597019563 instance=ExtResource("1_br0up")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 0, 0, 0)
+script = ExtResource("2_gvtvj")
+
+[node name="DragonFly_body" parent="." index="0" unique_id=1096208547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4621917, 0.037463, -0.005236159)
+surface_material_override/0 = SubResource("StandardMaterial3D_br0up")
+
+[node name="DragonFly_eyes" parent="." index="1" unique_id=1086375180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2877367, 0.058516163, -0.004869227)
+surface_material_override/0 = SubResource("StandardMaterial3D_gvtvj")
+
+[node name="DragonFly_legsBackPair" parent="." index="2" unique_id=327876544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86571264, -0.07635011, -0.00263613)
+surface_material_override/0 = SubResource("StandardMaterial3D_x7e3t")
+
+[node name="DragonFly_legsFrontPair" parent="." index="3" unique_id=619276994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.012174, -0.04231292, -0.0026360918)
+surface_material_override/0 = SubResource("StandardMaterial3D_x7e3t")
+
+[node name="DragonFly_legsMiddlePair" parent="." index="4" unique_id=258193163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96233845, -0.045467377, -0.0026361053)
+surface_material_override/0 = SubResource("StandardMaterial3D_x7e3t")
+
+[node name="DragonFly_nose" parent="." index="5" unique_id=1952110687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3850617, 0.06524745, -0.004500666)
+
+[node name="DragonFly_wingBL" parent="." index="6" unique_id=38397508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55437505, 0.16568772, 0.09322314)
+surface_material_override/0 = SubResource("StandardMaterial3D_grhx5")
+
+[node name="DragonFly_wingBR" parent="." index="7" unique_id=1769440570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5420277, 0.16714342, -0.09972401)
+surface_material_override/0 = SubResource("StandardMaterial3D_grhx5")
+
+[node name="DragonFly_wingFL" parent="." index="8" unique_id=105559293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7848498, 0.16726175, 0.11892161)
+surface_material_override/0 = SubResource("StandardMaterial3D_grhx5")
+
+[node name="DragonFly_wingFR" parent="." index="9" unique_id=1429249332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7292, 0.16477543, -0.13910392)
+surface_material_override/0 = SubResource("StandardMaterial3D_grhx5")
