@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://deijtt3dri0fs" path="res://scripts/floater.gd" id="5_tefeu"]
 [ext_resource type="Script" uid="uid://bbn5mqbj3tfrc" path="res://scripts/DragonflyGen.gd" id="7_tipki"]
 [ext_resource type="PackedScene" uid="uid://dblqx140gelti" path="res://scenes/dragonfly.tscn" id="8_85g3d"]
+[ext_resource type="Script" uid="uid://bxhn72c6h3bn3" path="res://scripts/FlyGen.gd" id="10_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://wp5s6gmppnfy" path="res://scenes/fly.tscn" id="11_eb6dy"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sugp2"]
 size = Vector2(60, 60)
@@ -173,6 +175,14 @@ _data = {
 }
 point_count = 3
 
+[sub_resource type="Curve3D" id="Curve3D_85g3d"]
+closed = true
+_data = {
+"points": PackedVector3Array(8.48798, 6.4805145, -6.2990227, -8.48798, -6.4805145, 6.2990227, 15.522469, 10.090664, 30.26448, 0, 0, 0, 0, 0, 0, 11.4855995, 11.382938, 12.594759, 0, 0, 0, 0, 0, 0, 13.580524, 9.65662, -10.85118, -9.322346, 0.14009857, -0.13290977, 9.322346, -0.14009857, 0.13290977, 17.121487, 8.861774, -26.09804, -11.4767, 1.826479, -8.002514, 11.4767, -1.826479, 8.002514, 32.755516, 10.037203, -34.296303, -4.51651, 2.570343, -5.8348904, 4.51651, -2.570343, 5.8348904, 53.397713, 13.49004, -24.036577, -4.7207565, -1.4914322, -8.749851, 4.7207565, 1.4914322, 8.749851, 51.89743, 14.366817, -1.8893833, 6.619499, -6.3757973, -5.321539, -6.619499, 6.3757973, 5.321539, 47.270752, 19.149971, 20.88176, 14.16687, -4.696598, -3.464138, -14.16687, 4.696598, 3.464138, 28.351212, 14.254887, 30.64909),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
 [node name="Main" type="Node3D" unique_id=1656993825]
 script = ExtResource("1_main")
 
@@ -255,16 +265,16 @@ mesh = SubResource("SphereMesh_pupil")
 surface_material_override/0 = SubResource("Mat_pupil")
 
 [node name="InsectOne" parent="." unique_id=84984166 instance=ExtResource("2_insect")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.8, 0)
+transform = Transform3D(-0.024658075, 0.03220283, -0.9991773, 0.055833757, 0.99796534, 0.030785885, 0.9981356, -0.05502871, -0.026405906, 6.394666, 1.7596974, -1.5869833)
 flight_speed = 1.1
 
 [node name="InsectTwo" parent="." unique_id=110790763 instance=ExtResource("2_insect")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 2.5, -0.6)
+transform = Transform3D(-0.024658075, 0.03220283, -0.9991773, 0.055833757, 0.99796534, 0.030785885, 0.9981356, -0.05502871, -0.026405906, 6.97233, 2.5403025, 0.18698403)
 flight_speed = 1.5
 phase = 1.4
 
 [node name="InsectThree" parent="." unique_id=223455128 instance=ExtResource("2_insect")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.3, 0.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.983498, 1.3, 1.2000006)
 flight_speed = 1.7
 phase = 2.2
 
@@ -281,17 +291,26 @@ text = "Froggy Feast - starter scene (no gameplay yet)"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2081026611]
 environment = SubResource("Environment_btfyo")
 
-[node name="Path3D_nr1" type="Path3D" parent="." unique_id=921165707]
+[node name="Path3D_DragonFly_nr1" type="Path3D" parent="." unique_id=921165707]
 curve = SubResource("Curve3D_tefeu")
 
-[node name="Path3D_nr2" type="Path3D" parent="." unique_id=1916602436]
+[node name="Path3D_DragonFly_nr2" type="Path3D" parent="." unique_id=1916602436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5912399, 2.2542534, -0.36852455)
 curve = SubResource("Curve3D_o6xl0")
 
-[node name="Path3D_nr3" type="Path3D" parent="." unique_id=249378692]
+[node name="Path3D_TestTriangle" type="Path3D" parent="." unique_id=249378692]
+visible = false
 curve = SubResource("Curve3D_tipki")
 
 [node name="DragonflyGenerator" type="Node3D" parent="." unique_id=882136148 node_paths=PackedStringArray("available_paths")]
 script = ExtResource("7_tipki")
 dragonfly_scene = ExtResource("8_85g3d")
-available_paths = [NodePath("../Path3D_nr1"), NodePath("../Path3D_nr2")]
+available_paths = [NodePath("../Path3D_DragonFly_nr1"), NodePath("../Path3D_DragonFly_nr2")]
+
+[node name="FlyGenerator" type="Node3D" parent="." unique_id=160035704 node_paths=PackedStringArray("available_paths")]
+script = ExtResource("10_ya4ey")
+fly_scene = ExtResource("11_eb6dy")
+available_paths = [NodePath("../Path3D_Fly_nr1")]
+
+[node name="Path3D_Fly_nr1" type="Path3D" parent="." unique_id=27439962]
+curve = SubResource("Curve3D_85g3d")
