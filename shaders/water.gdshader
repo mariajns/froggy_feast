@@ -1,5 +1,14 @@
 shader_type spatial;
 
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+/*
+void fragment() {
+    vec3 col = texture(screen_texture, SCREEN_UV).rgb;
+    // Example: grayscale
+    float gray = dot(col, vec3(0.299, 0.587, 0.114));
+    COLOR = vec4(vec3(gray), 1.0);
+}
+*/
 // ---------- Colours (cartoon bands) ----------
 uniform vec4 near_color : source_color = vec4(0.12, 0.45, 0.75, 1.0);
 uniform vec4 mid_color  : source_color = vec4(0.25, 0.65, 0.88, 1.0);
@@ -99,6 +108,7 @@ void fragment() {
 	float water_thickness = -behind.z - (-VERTEX.z);
 	float t = clamp(water_thickness / visibility_depth, 0.0, 1.0);
 	float alpha = mix(min_alpha, 1.0, t);
+	//alpha = 1.0;
 
 	// Squiggle lines
 	vec2 line_uv = surface_world.xz * line_stretch * line_scale + vec2(0.0, TIME * line_speed);
@@ -133,8 +143,11 @@ void fragment() {
 	sparkle_mask *= 1.0 - foam;
 	alpha = max(alpha, sparkle_mask);
 
+	vec3 bcol = texture(screen_texture, SCREEN_UV + 0.01*ln - 0.005).rgb;
+	col = mix(bcol, col, 0.0);
+	
 	ALBEDO = col;
-	ALPHA = alpha;
+	ALPHA = 1.0;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }

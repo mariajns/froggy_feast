@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dsnqqm7ofvo8j"]
+
+[ext_resource type="PackedScene" uid="uid://cpg32qdehl44" path="res://assets/models/Plant_Hundinui.glb" id="1_dypbd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dp3eg"]
+albedo_color = Color(0.5191538, 0.18491799, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ld40"]
+albedo_color = Color(0, 0.47216427, 0.33918422, 1)
+
+[node name="Plant_Hundinui" unique_id=1428282095 instance=ExtResource("1_dypbd")]
+
+[node name="pea" parent="." index="1" unique_id=225153180]
+surface_material_override/0 = SubResource("StandardMaterial3D_dp3eg")
+
+[node name="vars" parent="." index="2" unique_id=935293667]
+surface_material_override/0 = SubResource("StandardMaterial3D_0ld40")
