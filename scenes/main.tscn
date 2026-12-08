@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://db5kpfqbtfoqs" path="res://assets/models/Tree_LombardyPopral.glb" id="16_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://dkt5axpbwaqdl" path="res://assets/models/Tree_WeepingWillow.glb" id="17_0ld40"]
 [ext_resource type="PackedScene" uid="uid://d1mqvwvfcxepi" path="res://assets/models/Tree_Acer.glb" id="18_gqmmt"]
+[ext_resource type="Script" uid="uid://bdm8yjxp38t6l" path="res://scripts/pond_shore.gd" id="19_0ld40"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sugp2"]
 size = Vector2(60, 60)
@@ -39,20 +40,21 @@ shader = ExtResource("3_jyhfs")
 shader_parameter/near_color = Color(0.12, 0.45, 0.75, 1)
 shader_parameter/mid_color = Color(0.25, 0.65, 0.88, 1)
 shader_parameter/far_color = Color(0.6, 0.88, 0.97, 1)
-shader_parameter/fresnel_power = 5.0
-shader_parameter/band_1 = 0.30000001425
-shader_parameter/band_2 = 0.50000002375
-shader_parameter/band_softness = 0.01
+shader_parameter/fresnel_power = 3.00000011875
+shader_parameter/band_1 = 0.400000019
+shader_parameter/band_2 = 0.6000000285
+shader_parameter/band_softness = 0.020000000950000003
 shader_parameter/wave_height = 0.05
 shader_parameter/wave_speed = 1.0
 shader_parameter/wave_scale = 0.8
 shader_parameter/wave_time = -1.0
 shader_parameter/shadow_threshold = 0.1
 shader_parameter/shadow_tint = Color(0.55, 0.62, 0.85, 1)
-shader_parameter/min_alpha = 0.25
-shader_parameter/visibility_depth = 3.0000001392401203
+shader_parameter/water_shadow_strength = 0.6
+shader_parameter/min_alpha = 0.2000000095
+shader_parameter/visibility_depth = 3.65300017025762
 shader_parameter/foam_color = Color(1, 1, 1, 1)
-shader_parameter/foam_width = 0.2000000095
+shader_parameter/foam_width = 0.08
 shader_parameter/foam_softness = 0.010000000475
 shader_parameter/foam_noise = SubResource("NoiseTexture2D_jyhfs")
 shader_parameter/foam_noise_scale = 0.5
@@ -66,14 +68,7 @@ shader_parameter/mask_scale = 0.1
 shader_parameter/mask_threshold = 0.710000033725
 shader_parameter/line_fade_start = 8.0
 shader_parameter/line_fade_end = 20.0
-shader_parameter/sparkle_spread = 24.0
-shader_parameter/sparkle_region = 0.3
-shader_parameter/sparkle_everywhere = 0.10000000475
-shader_parameter/sparkle_scale = 3.0
-shader_parameter/sparkle_threshold = 0.45
-shader_parameter/sparkle_speed = 0.3
-shader_parameter/sparkle_strength = 3.0
-shader_parameter/sparkle_fade_end = 12.0
+shader_parameter/refraction_strength = 0.06000000285
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_x7hh2"]
 size = Vector2(80, 60)
@@ -94,7 +89,7 @@ render_priority = 0
 shader = ExtResource("5_85g3d")
 shader_parameter/pond_center = Vector2(0, 0)
 shader_parameter/pond_radius = Vector2(16, 10)
-shader_parameter/pond_depth = 0.9
+shader_parameter/pond_depth = 3.0
 shader_parameter/bank_height = 0.4
 shader_parameter/bank_width = 0.15
 shader_parameter/edge_noise = SubResource("NoiseTexture2D_85g3d")
@@ -240,6 +235,9 @@ script = ExtResource("14_pad_visual")
 
 [node name="PondPlants" type="Node3D" parent="." unique_id=1183323866]
 script = ExtResource("15_pond_decor")
+
+[node name="PondShore" type="Node3D" parent="." unique_id=765886828]
+script = ExtResource("19_0ld40")
 
 [node name="FrogPlaceholder" type="Node3D" parent="." unique_id=365820932 node_paths=PackedStringArray("water")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0.66772604, 0)
