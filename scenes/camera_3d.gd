@@ -7,6 +7,10 @@ extends Camera3D
 @export var max_pitch: float = 60.0
 @export var pitch_angle: float = 15.0
 
+# All views aim toward the same gameplay area, not along a fixed world axis.
+# Camera markers themselves still control where each view is placed.
+@export var look_target: Vector3 = Vector3(2.3, 1.5, 0.0)
+
 var current_position: int = 0
 
 
@@ -59,24 +63,30 @@ func move_to_position(index: int) -> void:
 		return
 
 	var point = camera_positions[index]
-
 	if point == null:
 		return
 
-	#kopeeri ainult positsioon
 	global_position = point.global_position
+	# Calculate a suitable initial tilt for this particular camera position.
+	# Up/down arrow keys can then fine-tune the angle as before.
+	var to_target := look_target - global_position
+	var horizontal_distance := Vector2(to_target.x, to_target.z).length()
+	pitch_angle = clampf(
+		rad_to_deg(atan2(to_target.y, horizontal_distance)),
+		min_pitch,
+		max_pitch
+	)
+	update_camera_rotation()
 
-	#alati vaata x-telje suunas
-	look_at(global_position + Vector3.RIGHT, Vector3.UP)
 
 func update_camera_rotation() -> void:
-	var angle = deg_to_rad(pitch_angle)
-
-	#kaamera kallutus
-	var direction = Vector3(
-		cos(angle),
-		sin(angle),
-		0.0
-	)
-
+	# For side views the camera must turn toward the play area in X and Z,
+	# not always point along +X. Keep the existing vertical tilt controls.
+	var horizontal := look_target - global_position
+	horizontal.y = 0.0
+	if horizontal.length_squared() < 0.0001:
+		horizontal = Vector3.RIGHT
+	horizontal = horizontal.normalized()
+	var tilt := deg_to_rad(pitch_angle)
+	var direction := horizontal * cos(tilt) + Vector3.UP * sin(tilt)
 	look_at(global_position + direction, Vector3.UP)

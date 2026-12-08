@@ -12,6 +12,7 @@ var elapsed: float = 0.0
 
 func _ready() -> void:
 	starting_position = position
+	add_to_group("catchable_insects")
 
 
 func _process(delta: float) -> void:
@@ -21,3 +22,13 @@ func _process(delta: float) -> void:
 		sin(elapsed * flight_speed * 1.4 + phase) * flight_height,
 		0.0
 	)
+
+
+func catch_by_frog() -> void:
+	# Preserve the insect's world transform, stop flight and free its empty path carrier.
+	remove_from_group("catchable_insects")
+	set_process(false)
+	var previous_parent := get_parent()
+	reparent(get_tree().current_scene, true)
+	if previous_parent is PathFollow3D:
+		previous_parent.queue_free()

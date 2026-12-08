@@ -39,6 +39,9 @@ var _current_speed: float = 0.0
 
 func _ready() -> void:
 	apply_materials()
+	if not Engine.is_editor_hint():
+		add_to_group("catchable_insects")
+		add_to_group("dragonflies")
 	# Randomize initial state so dragonflies don't all stop at the exact same moment
 	_is_hovering = randf() > 0.5
 	_state_timer = randf_range(0.5, 2.5)
@@ -114,3 +117,13 @@ func _process(delta: float) -> void:
 		path_follower.progress += _current_speed * delta
 		# Because dragonfly is a child of PathFollow3D, offset its local Y for gentle hovering
 		position.y = sin(_time * 0.15) * (0.12 if _is_hovering else 0.04)
+
+
+func catch_by_frog() -> void:
+	# Preserve the insect's world transform, stop flight and free its empty path carrier.
+	remove_from_group("catchable_insects")
+	set_process(false)
+	var previous_parent := get_parent()
+	reparent(get_tree().current_scene, true)
+	if previous_parent is PathFollow3D:
+		previous_parent.queue_free()
