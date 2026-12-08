@@ -33,7 +33,10 @@ var path_follower: PathFollow3D = null
 var _time: float = 0.0
 
 func _ready() -> void:
-	apply_materials()	
+	apply_materials()
+	if not Engine.is_editor_hint():
+		add_to_group("catchable_insects")
+		add_to_group("flies")	
 
 func apply_materials() -> void:
 	if not is_node_ready():
@@ -70,8 +73,8 @@ func apply_materials() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#keeps insect wings still in editor
-	#if Engine.is_editor_hint():
-	#	return 
+	if Engine.is_editor_hint():
+		return 
 
 	_time += delta * flap_speed
 	
@@ -85,4 +88,14 @@ func _process(delta: float) -> void:
 
 	# 2. Path Movement
 	if path_follower:
-		path_follower.progress += flap_speed * delta
+		path_follower.progress += flight_speed * delta
+
+
+func catch_by_frog() -> void:
+	# Preserve the insect's world transform, stop flight and free its empty path carrier.
+	remove_from_group("catchable_insects")
+	set_process(false)
+	var previous_parent := get_parent()
+	reparent(get_tree().current_scene, true)
+	if previous_parent is PathFollow3D:
+		previous_parent.queue_free()

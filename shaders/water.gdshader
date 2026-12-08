@@ -18,6 +18,7 @@ uniform float wave_time = -1.0;
 // ---------- Toon lighting ----------
 uniform float shadow_threshold : hint_range(-1.0, 1.0) = 0.1;
 uniform vec4 shadow_tint : source_color = vec4(0.55, 0.62, 0.85, 1.0);
+uniform float water_shadow_strength : hint_range(0.0, 1.0) = 0.6;
 
 
 // ---------- Transparency ----------
@@ -44,17 +45,9 @@ uniform float mask_threshold : hint_range(0.0, 1.0) = 0.6;
 uniform float line_fade_start = 8.0;
 uniform float line_fade_end = 20.0;
 
-// ---------- Sparkles ----------
-uniform float sparkle_spread : hint_range(1.0, 256.0) = 24.0;
-uniform float sparkle_region : hint_range(0.0, 1.0) = 0.3;
-uniform float sparkle_everywhere : hint_range(0.0, 1.0) = 0.0;
-uniform float sparkle_scale = 3.0;
-uniform float sparkle_threshold : hint_range(0.1, 0.9) = 0.45;
-uniform float sparkle_speed = 0.3;
-uniform float sparkle_strength : hint_range(0.0, 10.0) = 3.0;
-uniform float sparkle_fade_end = 12.0;
-
-varying float sparkle_mask;
+// -------- Wobble --------
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+uniform float refraction_strength : hint_range(0.0, 0.1) = 0.02;
 
 float wave(vec2 p, float t) {
 	return sin(p.x * wave_scale + t * wave_speed) * 0.5
@@ -76,29 +69,28 @@ void vertex() {
 }
 
 void fragment() {
-	// Colour bands
+	// Color bands
 	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), fresnel_power);
 	float b1 = smoothstep(band_1 - band_softness, band_1 + band_softness, fresnel);
 	float b2 = smoothstep(band_2 - band_softness, band_2 + band_softness, fresnel);
 	vec3 col = mix(near_color.rgb, mid_color.rgb, b1);
 	col = mix(col, far_color.rgb, b2);
 
-	// Positions
+	// Depth
 	float raw_depth = texture(depth_tex, SCREEN_UV).r;
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	// Screen space point
 	vec3 ndc = vec3(SCREEN_UV, raw_depth) * 2.0 - 1.0;
-#else
-	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, raw_depth);
-#endif
+	// Camera space
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
 	behind.xyz /= behind.w;
+	// World space
 	vec3 behind_world  = (INV_VIEW_MATRIX * vec4(behind.xyz, 1.0)).xyz;
 	vec3 surface_world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 
 	// Transparency
 	float water_thickness = -behind.z - (-VERTEX.z);
 	float t = clamp(water_thickness / visibility_depth, 0.0, 1.0);
-	float alpha = mix(min_alpha, 1.0, t);
+	float alpha = mix(min_alpha, 0.9, t);
 
 	// Squiggle lines
 	vec2 line_uv = surface_world.xz * line_stretch * line_scale + vec2(0.0, TIME * line_speed);
@@ -112,7 +104,7 @@ void fragment() {
 	lines *= 1.0 - smoothstep(line_fade_start, line_fade_end, -VERTEX.z);
 
 	col = mix(col, line_color.rgb, lines);
-	alpha = max(alpha, lines);
+	alpha = max(alpha, lines - 0.5);
 
 	// Foam
 	float vertical_depth = surface_world.y - behind_world.y;
@@ -121,36 +113,23 @@ void fragment() {
 	float foam = smoothstep(n - foam_softness, n + foam_softness, foam_gradient);
 
 	col = mix(col, foam_color.rgb, foam);
-	alpha = max(alpha, foam);
+	alpha = max(alpha, foam - 0.5);
 	
-	// Sparkles: twinkling dot pattern (lit up in light())
-	vec2 suv = surface_world.xz * sparkle_scale;
-	float s1 = texture(foam_noise, suv + vec2(TIME * sparkle_speed, 0.0)).r;
-	float s2 = texture(foam_noise, suv * 1.3 + vec2(0.0, -TIME * sparkle_speed)).r;
-	float s = s1 * s2;
-	sparkle_mask = smoothstep(sparkle_threshold - 0.02, sparkle_threshold + 0.02, s);
-	sparkle_mask *= 1.0 - smoothstep(sparkle_fade_end * 0.5, sparkle_fade_end, -VERTEX.z);
-	sparkle_mask *= 1.0 - foam;
-	alpha = max(alpha, sparkle_mask);
+	// Refraction
+	vec2 offset = (vec2(ln, m) - 0.5) * refraction_strength * t;
+	vec3 bg = texture(screen_texture, SCREEN_UV + offset).rgb;
 
-	ALBEDO = col;
-	ALPHA = alpha;
+	EMISSION = bg * (1.0 - alpha);
+	ALBEDO = col * alpha ;
+	ALPHA = 1.0;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }
 
 void light() {
 	// Lit or shadowed, with a hard edge
-	float ndl = dot(NORMAL, LIGHT) * ATTENUATION;
+	float shadow = mix(1.0, ATTENUATION, water_shadow_strength);
+	float ndl = dot(NORMAL, LIGHT) * shadow;
 	float lit = smoothstep(shadow_threshold - 0.02, shadow_threshold + 0.02, ndl);
 	DIFFUSE_LIGHT += mix(shadow_tint.rgb, vec3(1.0), lit) * LIGHT_COLOR / PI;
-
-	// Where the sun reflects toward the camera
-	vec3 half_dir = normalize(LIGHT + VIEW);
-	float spec = pow(max(dot(NORMAL, half_dir), 0.0), sparkle_spread);
-	float region = smoothstep(sparkle_region - 0.02, sparkle_region + 0.02, spec);
-	region = max(region, sparkle_everywhere);
-
-	// Only the sparkle dots inside that area light up
-	SPECULAR_LIGHT += region * sparkle_mask * lit * sparkle_strength * LIGHT_COLOR / PI;
 }
