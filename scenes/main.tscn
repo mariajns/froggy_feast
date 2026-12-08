@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dpms0dhje8gp5"]
 
 [ext_resource type="Script" uid="uid://bjfx5183lrmvi" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="Script" uid="uid://bp0ar1qbalobe" path="res://scenes/camera_3d.gd" id="2_sugp2"]
+[ext_resource type="PackedScene" path="res://scenes/insect.tscn" id="2_insect"]
+[ext_resource type="Script" uid="uid://chivikavq5gby" path="res://scripts/camera_3d_Smoothed.gd" id="2_ya4ey"]
 [ext_resource type="Shader" uid="uid://cwe1dh6cq87e5" path="res://shaders/water.gdshader" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://d0dei1e8lpsyo" path="res://scripts/water.gd" id="4_tbgi4"]
 [ext_resource type="Shader" uid="uid://c84ay6gqhqe2b" path="res://shaders/terrain.gdshader" id="5_85g3d"]
@@ -184,12 +185,13 @@ point_count = 9
 [node name="Main" type="Node3D" unique_id=1656993825]
 script = ExtResource("1_main")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=408084220 node_paths=PackedStringArray("camera_positions")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=408084220 node_paths=PackedStringArray("camera_positions_root", "legend_label")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 0, 5, 13)
 current = true
 fov = 52.0
-script = ExtResource("2_sugp2")
-camera_positions = [NodePath("../CameraPositions/MainView"), NodePath("../CameraPositions/LeftSideView"), NodePath("../CameraPositions/RightSideView"), NodePath("../CameraPositions/MainFarView")]
+script = ExtResource("2_ya4ey")
+camera_positions_root = NodePath("../CameraPositions")
+legend_label = NodePath("../ControlsLegend/MarginContainer/LegendLabel")
 
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1267418357]
 
@@ -357,3 +359,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.104996, 0, -13.411698)
 
 [node name="Tree_Acer" parent="." unique_id=1643031158 instance=ExtResource("18_gqmmt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8094425, 0, 18.869892)
+[node name="ControlsLegend" type="PanelContainer" parent="." unique_id=1866968721]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -85.0
+offset_right = -14.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="ControlsLegend" unique_id=964322747]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="LegendLabel" type="Label" parent="ControlsLegend/MarginContainer" unique_id=705250911]
+layout_mode = 2
