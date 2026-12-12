@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cy7wlh78ni1vb"]
+
+[resource]
+resource_name = "Cattail_leaves"
+cull_mode = 2
+albedo_color = Color(0.4235279, 0.603922, 0.24705905, 1)

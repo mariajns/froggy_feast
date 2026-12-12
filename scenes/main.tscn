@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpms0dhje8gp5"]
 
 [ext_resource type="Script" uid="uid://bjfx5183lrmvi" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://scenes/insect.tscn" id="2_insect"]
+[ext_resource type="PackedScene" uid="uid://bf2hvk3gaha20" path="res://scenes/ShorePlants.tscn" id="2_gqmmt"]
 [ext_resource type="Script" uid="uid://chivikavq5gby" path="res://scripts/camera_3d_Smoothed.gd" id="2_ya4ey"]
 [ext_resource type="Shader" uid="uid://cwe1dh6cq87e5" path="res://shaders/water.gdshader" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://d0dei1e8lpsyo" path="res://scripts/water.gd" id="4_tbgi4"]
@@ -185,6 +185,8 @@ point_count = 9
 [node name="Main" type="Node3D" unique_id=1656993825]
 script = ExtResource("1_main")
 
+[node name="ShorePlants" parent="." unique_id=766121852 instance=ExtResource("2_gqmmt")]
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=408084220 node_paths=PackedStringArray("camera_positions_root", "legend_label")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 0, 5, 13)
 current = true
@@ -196,16 +198,16 @@ legend_label = NodePath("../ControlsLegend/MarginContainer/LegendLabel")
 [node name="CameraPositions" type="Node3D" parent="." unique_id=1267418357]
 
 [node name="MainView" type="Marker3D" parent="CameraPositions" unique_id=1292256983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.4, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 2.4, 0)
 
 [node name="LeftSideView" type="Marker3D" parent="CameraPositions" unique_id=1745638024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 2.5, -10)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7, 2.5, -10)
 
 [node name="RightSideView" type="Marker3D" parent="CameraPositions" unique_id=1657284759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 2.5, 10)
 
 [node name="MainFarView" type="Marker3D" parent="CameraPositions" unique_id=566463784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.4, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12, 3.4, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1551610977]
 transform = Transform3D(0.49999997, -0.36599818, 0.7848856, 0, 0.90630776, 0.42261827, -0.86602545, -0.21130912, 0.45315385, 0, 5, 0)
@@ -359,6 +361,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.104996, 0, -13.411698)
 
 [node name="Tree_Acer" parent="." unique_id=1643031158 instance=ExtResource("18_gqmmt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8094425, 0, 18.869892)
+
 [node name="ControlsLegend" type="PanelContainer" parent="." unique_id=1866968721]
 anchors_preset = 3
 anchor_left = 1.0

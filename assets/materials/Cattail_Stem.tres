@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://m4uw08bfy2g6"]
+
+[resource]
+resource_name = "Cattail_Stem"
+cull_mode = 2
+albedo_color = Color(0.30980265, 0.47843167, 0.20000021, 1)
