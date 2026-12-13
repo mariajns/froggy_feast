@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpms0dhje8gp5"]
 
 [ext_resource type="Script" uid="uid://bjfx5183lrmvi" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" uid="uid://bf2hvk3gaha20" path="res://scenes/ShorePlants.tscn" id="2_gqmmt"]
+[ext_resource type="PackedScene" uid="uid://bf2hvk3gaha20" path="res://scenes/Shore.tscn" id="2_gqmmt"]
 [ext_resource type="Script" uid="uid://chivikavq5gby" path="res://scripts/camera_3d_Smoothed.gd" id="2_ya4ey"]
 [ext_resource type="Shader" uid="uid://cwe1dh6cq87e5" path="res://shaders/water.gdshader" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://d0dei1e8lpsyo" path="res://scripts/water.gd" id="4_tbgi4"]
