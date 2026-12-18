@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bkoewe27ge05a"]
+
+[ext_resource type="Shader" uid="uid://btedtt82kl2w4" path="res://shaders/rock_moss.gdshader" id="1_plkbv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_plkbv")
