@@ -43,8 +43,8 @@ _subresources={
 "materials": {
 "Rock": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/Rock.tres",
-"use_external/path": "uid://c2ybxpqivu3qv"
+"use_external/fallback_path": "res://assets/materials/rock_moss.tres",
+"use_external/path": "uid://bkoewe27ge05a"
 }
 }
 }
